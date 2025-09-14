@@ -1,0 +1,152 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}p{\dimexpr\textwidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Review Text \& Ground Truth}\\[2pt]
+\textit{Text:} I join the long list of customers who have had their SanDisk die on them [details omitted for
+brevity]\\
+\textit{Sentiment:} Neutral\\[6pt]
+\midrule
+\textbf{deepseek-r1:32b Analysis}\\
+\textit{Sentiment:} Neutral\\
+\textit{Explanation:} \\
+\textit{Reasoning:} Alright, let's analyze this input step by step. The user starts by saying they're joining a
+long list of customers whose SanDisk cards have failed. This immediately sets a negative tone
+because the product isn't lasting as expected, which is frustrating for the user.  They mention
+that customer service from SanDisk has been helpful. That's a positive point because it shows
+that despite the product failure, the company responded well and made efforts to resolve the
+issue by covering shipping costs and promising a quick turnaround time. This indicates good
+support, which can mitigate some of the frustration caused by the product malfunction.
+However, the user also notes that dealing with the situation was still a pain and they lost
+some photographs. Losing data is a significant downside and adds to the negative experience.
+The fact that they had to go through the hassle of returning the product and waiting for a
+replacement further contributes to their dissatisfaction.  Then comes an update where SanDisk
+sent a replacement, which seems to be working. This turns the situation around, but only
+partially. The user isn't fully satisfied because they express uncertainty about the longevity
+of the replacement, indicating lingering doubts about the product's reliability. They even
+humorously threaten to complain again if it fails, showing that their trust in SanDisk is still
+fragile.  In a second update, the user reports that all is well with the replacement and gives
+it three stars. This suggests moderate satisfaction. While they're happy that the replacement
+works, the initial issues and the hassle involved prevent them from being entirely positive.
+Considering all this, the sentiment isn't strongly negative because there's a resolution and
+some positive aspects like good customer service and a working replacement. However, the
+overall experience is marred by the product failure and data loss, which are significant
+negatives. The three-star rating also leans more towards neutral than positive or negative.
+Therefore, the sentiment should be Neutral.\\
+\addlinespace[4pt]
+\midrule
+\textbf{qwen3:8b Analysis}\\
+\textit{Sentiment:} Neutral\\
+\textit{Explanation:} The review expresses mixed sentiments. The user initially had a negative experience with the
+product failing and losing data, but acknowledges helpful customer service and a functional
+replacement. The final three-star rating indicates a neutral overall sentiment due to the
+combination of issues and satisfactory resolution.\\
+\textit{Reasoning:} Okay, let's tackle this sentiment analysis. The user's input is a review about a SanDisk
+product. The user mentions joining a long list of customers whose SanDisk products failed. They
+talk about the customer service being helpful, with SanDisk covering shipping and a 7-10 day
+turnaround. However, they express frustration about the hassle and losing photos. There's an
+update where the replacement works, leading to three stars.  First, I need to determine the
+sentiment. The initial experience is negative due to the product failure and the hassle. But
+the customer service is praised, and the replacement worked. The final rating is three stars,
+which is neutral. The explanation should balance both the negative and positive aspects. The
+key points are the product failure, customer service help, replacement working, and the overall
+neutral rating. So the sentiment is Neutral.\\
+\addlinespace[4pt]
+\midrule
+\textbf{gpt-oss:120b(low) Analysis}\\
+\textit{Sentiment:} Neutral\\
+\textit{Explanation:} The reviewer recounts a negative experience with a failed card but notes helpful customer
+service and a working replacement, leading to an overall balanced view rather than strong
+positivity or negativity.\\
+\textit{Reasoning:} We need sentiment. Mixed but ends positive about replacement, rating three stars implies
+neutral? Likely Neutral. Provide explanation.\\
+\addlinespace[4pt]
+\midrule
+\textbf{gpt-oss:120b(medium) Analysis}\\
+\textit{Sentiment:} Neutral\\
+\textit{Explanation:} The review describes a negative experience with a failed card and lost photos, but also notes
+helpful customer service and a working replacement, resulting in an overall balanced,
+middle‑of‑the‑road sentiment.\\
+\textit{Reasoning:} We need to output JSON with sentiment and explanation (could be brief). Determine sentiment
+rating based on text. The user says: "I join the long list of customers who have had their
+SanDisk die on them... Customer service helpful... still a pain... lost some photographs.
+UPDATE: SanDisk sent me a replacement and it seems to be working. If replacement goes bad...
+Second update: All is well... giving it three stars."  Overall sentiment is mixed: initial
+negative experience, but replacement works; overall rating seems neutral to slightly negative?
+They gave three stars (out of five) which suggests neutral/average. The tone: disappointment
+but also satisfied with replacement. In examples, neutral sentiment often corresponds to
+factual statements without strong emotion, but mixed may be "Neutral". Since they are giving
+three stars (mid), likely "Neutral". Could also be "Negative"? But they say replacement works
+fine. The overall feeling: It's a pain, but they are satisfied now; they mention "join long
+list ... died on them" negative, but also "customer service helpful" positive. I'd classify as
+"Neutral" as balanced.  Provide explanation: Mixed experience: initial failure and loss of
+photos, but replacement works, so overall neutral.  Return JSON.\\
+\addlinespace[4pt]
+\midrule
+\textbf{gpt-oss:20b(high) Analysis}\\
+\textit{Sentiment:} Neutral\\
+\textit{Explanation:} The user reports dissatisfaction with the product and some inconvenience, but also notes
+helpful customer service, a functioning replacement, and gives a moderate 3‑star rating,
+indicating a neutral overall tone.\\
+\textit{Reasoning:} We need to produce a JSON object with sentiment and explanation. The user has posted the input
+with a dash and "Input:" at the start. We need to interpret the sentiment of the user text.
+Let's analyze the text.  Text:  "I join the long list of customers who have had their SanDisk
+die on them. Customer service from SanDisk has been helpful. They pay for UPS shipping for the
+return and promise a 7-10 day turn around once the defective disk has been returned. Still it's
+a pain to deal with and I lost some photographs.UPDATE: SanDisk sent me a replacement and it
+seems to be working.  If the replacement goes bad, I'll be back to complain:)SECOND UPDATE: All
+is well with the replacement so I'm giving it three stars."  We need to determine sentiment
+rating: 5-point scale: Strongly Positive, Positive, Neutral, Negative, Strongly Negative.  The
+content: Initially negative: had a defective disk, lost photos, pain. But also some positive
+aspects: customer service helpful, replacement works. The overall sentiment seems somewhat
+negative but maybe moderate. He says: "If the replacement goes bad, I'll be back to
+complain:)SECOND UPDATE: All is well with the replacement so I'm giving it three stars." 3
+stars is moderate, not strongly positive. So maybe "Neutral" or "Negative". But the text
+acknowledges negative experience with product, but customer service helped. There's no strong
+praise or disapproval. The rating of 3 stars indicates neutral or slight negative? 5-star would
+be positive, 1-star strongly negative. 3 stars is neutral. But there is a negative part: lost
+some photos, pain. But the replacement works. The text expresses mild disappointment. So
+sentiment is "Neutral" or "Negative". Let's see examples: "Third update: All is well with the
+replacement so I'm giving it three stars." Many examples with 3 stars might be "Neutral". For
+example, earlier example: "Received it as promised. Inserted it into tables and was
+acknowledged that it is there. Guess it will work as expected also." Output: Neutral. That was
+ambiguous. Another example: "I was impressed with the value and quality... works great."
+Output: Strongly Positive. So we need to gauge.  We also see "I joined the long list... but
+customer service helpful..." They express frustration but not strongly negative. I'd lean to
+"Neutral" because of the replacement working and them giving 3 stars. But could also be
+"Negative". Let's review the sentiment labels mapping from earlier:  Examples of "Strongly
+Negative" include: "I have not utilized the card as much as I had hoped I would, so I cannot
+comment too much on the speed, but my tablet (Asus Transformer Infinity) certainly has plenty
+of space on it now." Wait that example had output "Neutral". That was neutral.  Examples of
+"Negative" include: "This card failed after 2 weeks of use.  I have the same problem with their
+SSD failed on me after 6 months." Output: Strongly Negative. Another "This might be my 3rd 32
+GB disk... My tablet wont detect them anymore... Quite disappointing." Output: Negative. So
+"Negative" is for moderate negative.  Examples of "Neutral" include: "I have a program that
+allows me to condense the movies I own..." Output: Strongly Positive. That's positive.  Another
+"Neutral" example: "I have not utilized the card as much as I had hoped I would, so I cannot
+comment too much on the speed, but my tablet (Asus Transformer Infinity) certainly has plenty
+of space on it now." Output: Neutral. So that example had no strong negative or positive. The
+content is neutral: it's about using the card, nothing about issues or praise.  So our text: "I
+join the long list of customers who have had their SanDisk die on them." That's negative.
+"Customer service helpful." Positive. "They pay for UPS shipping, promise turnaround."
+Positive. "Still it's a pain to deal with and I lost some photographs." Negative. "UPDATE:
+SanDisk sent me a replacement and it seems to be working." Positive. "If the replacement goes
+bad, I'll be back to complain:) SECOND UPDATE: All is well with the replacement so I'm giving
+it three stars." So overall the user is satisfied with replacement but still had issues and
+lost some photos. They gave 3 stars, indicating moderate. They are not extremely negative.
+Thus I'd choose "Neutral" or maybe "Negative" if the negative aspects outweigh positive. But
+the overall tone is "I'm glad it's working, but still had some pain, but I'm giving 3 stars."
+That seems neutral. They are neither praising nor strongly negative. 3 stars is average.  We
+need to provide explanation: presumably a brief explanation.  They said "Customer service has
+been helpful." That mitigates negativity. The overall is neutral. I'd go with "Neutral".  So
+output:  \{"sentiment":"Neutral","explanation":"The user expresses both dissatisfaction with
+the product (lost photos, pain) and some satisfaction with customer service and replacement;
+overall neutral sentiment."\}  That seems fine.  We need JSON. Must be valid.  Thus final.\\\\
+\bottomrule
+\end{tabular}
+\caption{Amazon Reviews \emph{standard test set} example (Neutral). Top: review excerpt and ground truth. Below: predictions, explanations, and reasoning traces from four model configurations (see text).}
+\label{tab:table-4}
+\end{table*}

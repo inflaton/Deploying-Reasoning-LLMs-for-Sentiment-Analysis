@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cross-Architecture Reasoning Performance Analysis</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <style>
+    body {
+      font-family: 'Times New Roman', serif;
+      margin: 0;
+      padding: 20px;
+      background-color: white;
+      color: #000;
+    }
+    
+    .figure-container {
+      background: white;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      max-width: 1200px;
+    }
+    
+    .figure-title {
+      font-size: 12pt;
+      font-weight: bold;
+      text-align: left;
+      margin-bottom: 15px;
+      color: #000;
+    }
+    
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-bottom: 15px;
+    }
+    
+    .chart-container {
+      position: relative;
+      height: 280px;
+      border: 1px solid #ddd;
+      background: white;
+    }
+    
+    .chart-label {
+      position: absolute;
+      top: -5px;
+      left: 5px;
+      font-size: 11pt;
+      font-weight: bold;
+      background: white;
+      padding: 0 5px;
+      color: #000;
+      z-index: 10;
+    }
+    
+    .figure-caption {
+      font-size: 10pt;
+      margin-top: 15px;
+      color: #000;
+      text-align: justify;
+      line-height: 1.4;
+    }
+    
+    .table-container {
+      margin-top: 30px;
+      width: 100%;
+    }
+    
+    .table-title {
+      font-size: 12pt;
+      font-weight: bold;
+      text-align: left;
+      margin-bottom: 10px;
+      color: #000;
+    }
+    
+    .metrics-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      font-family: 'Times New Roman', serif;
+    }
+    
+    .metrics-table th, .metrics-table td {
+      border: 1px solid #000;
+      padding: 3px 2px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    
+    .metrics-table th {
+      background-color: #f8f9fa;
+      font-weight: bold;
+      border-bottom: 2px solid #000;
+    }
+    
+    .family-header {
+      background-color: #e9ecef;
+      font-weight: bold;
+      text-align: center;
+      border-top: 2px solid #000;
+    }
+    
+    .highlight-best {
+      font-weight: bold;
+    }
+    
+    .table-caption {
+      font-size: 10pt;
+      margin-top: 10px;
+      color: #000;
+      text-align: justify;
+      line-height: 1.4;
+    }
+
+    /* Print optimizations */
+    @media print {
+      body { 
+        margin: 0; 
+        padding: 10px;
+        -webkit-print-color-adjust: exact;
+        color-adjust: exact;
+      }
+      .figure-container { 
+        page-break-inside: avoid; 
+        width: 100%;
+      }
+      .chart-grid {
+        page-break-inside: avoid;
+      }
+      .table-container {
+        page-break-before: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="figure-container">
+    <div class="figure-title">
+      Figure 1. Cross-architecture reasoning performance analysis across locally deployable models
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-container">
+        <div class="chart-label">(a)</div>
+        <canvas id="performanceChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <div class="chart-label">(b)</div>
+        <canvas id="efficiencyChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <div class="chart-label">(c)</div>
+        <canvas id="intensityChart"></canvas>
+      </div>
+      <div class="chart-container">
+        <div class="chart-label">(d)</div>
+        <canvas id="tradeoffChart"></canvas>
+      </div>
+    </div>
+
+    <div class="figure-caption">
+      <strong>Figure 1.</strong> Cross-architecture reasoning performance analysis. 
+      <strong>(a)</strong> Performance vs. reasoning load shows distinct family strategies: DeepSeek maintains consistent reasoning depth (200-350 tokens), Qwen3 demonstrates variable intensity, and GPT-OSS spans extreme ranges (13-1234 tokens). 
+      <strong>(b)</strong> Reasoning efficiency reveals GPT-OSS's exceptional performance per reasoning token, with 120B(low) achieving 3.79 efficiency—16× higher than dense reasoning approaches. 
+      <strong>(c)</strong> Family-level reasoning intensity patterns: DeepSeek (0.855), Qwen3 (0.810), and GPT-OSS (0.721) demonstrate decreasing reliance on reasoning tokens. 
+      <strong>(d)</strong> VRAM-performance-speed trade-offs highlight the three-way relationship between memory requirements, accuracy, and computational cost (bubble size = evaluation time). Qwen3's efficiency advantage is evident with 84.8% F1 using only 13GB VRAM and 8.35s evaluation time, while larger models show increasing computational overhead despite similar performance.
+    </div>
+  </div>
+
+  <div class="table-container">
+    <div class="table-title">
+      Table 1. Cross-architecture reasoning performance metrics for locally deployable models
+    </div>
+
+    <table class="metrics-table">
+      <thead>
+        <tr>
+          <th rowspan="2">Model</th>
+          <th rowspan="2">Family</th>
+          <th colspan="2">3-Level</th>
+          <th colspan="2">5-Level</th>
+          <th rowspan="2">R.T.</th>
+          <th rowspan="2">O.T.</th>
+          <th rowspan="2">R.Eff</th>
+          <th rowspan="2">R.Int</th>
+          <th rowspan="2">VRAM</th>
+          <th rowspan="2">Time (s)</th>
+          <th rowspan="2">Shots</th>
+        </tr>
+        <tr>
+          <th>F1 (%)</th>
+          <th>Acc (%)</th>
+          <th>F1 (%)</th>
+          <th>Acc (%)</th>
+        </tr>
+      </thead>
+      <tbody id="metricsTableBody"></tbody>
+    </table>
+
+    <div class="table-caption">
+      <strong>Table 1.</strong> Performance metrics for optimal configurations across three reasoning-capable model families on Amazon Reviews sentiment classification. Models are grouped by architectural family and ordered by parameter size. <strong>3-Level:</strong> Aggregated sentiment (Positive/Neutral/Negative); <strong>5-Level:</strong> Fine-grained classification. <strong>R.T.:</strong> Mean reasoning tokens; <strong>O.T.:</strong> Mean output tokens; <strong>R.Eff:</strong> Reasoning efficiency (F1₅/reasoning_tokens); <strong>R.Int:</strong> Reasoning intensity (reasoning_tokens/total_tokens). <strong>Bold values</strong> indicate best performance within each family. Results reveal three distinct paradigms: DeepSeek prioritizes consistent reasoning depth with architectural efficiency (32B outperforming 70B), Qwen3 optimizes VRAM efficiency while maintaining performance, and GPT-OSS enables configurable reasoning intensity from minimal (23 tokens) to extensive (1234 tokens).
+    </div>
+  </div>
+
+  <script>
+    // Data matching the LaTeX table
+    const modelData = [
+      // DeepSeek Family
+      {model: "deepseek-r1:8b",  family: "DeepSeek", f1_3: 92.3, acc_3: 90.9, f1_5: 71.0, acc_5: 68.8, reasoning_tokens: 338, output_tokens: 49, reasoning_efficiency: 0.210, reasoning_intensity: 0.873, eval_time: 3.71, shots: 40, vram: "13 GB", isBest3: false, isBest5: false},
+      {model: "deepseek-r1:14b", family: "DeepSeek", f1_3: 94.6, acc_3: 93.8, f1_5: 77.4, acc_5: 75.5, reasoning_tokens: 248, output_tokens: 54, reasoning_efficiency: 0.312, reasoning_intensity: 0.819, eval_time: 4.88, shots: 30, vram: "18 GB", isBest3: true, isBest5: false},
+      {model: "deepseek-r1:32b", family: "DeepSeek", f1_3: 92.8, acc_3: 90.9, f1_5: 81.7, acc_5: 79.9, reasoning_tokens: 241, output_tokens: 34, reasoning_efficiency: 0.339, reasoning_intensity: 0.873, eval_time: 7.05, shots: 50, vram: "31 GB", isBest3: false, isBest5: true},
+      {model: "deepseek-r1:70b", family: "DeepSeek", f1_3: 94.6, acc_3: 93.1, f1_5: 74.2, acc_5: 71.3, reasoning_tokens: 237, output_tokens: 40, reasoning_efficiency: 0.312, reasoning_intensity: 0.855, eval_time: 12.08, shots: 30, vram: "58 GB", isBest3: true, isBest5: false},
+
+      // Qwen3 Family  
+      {model: "qwen3:0.6b", family: "Qwen3", f1_3: 90.7, acc_3: 90.0, f1_5: 65.2, acc_5: 64.8, reasoning_tokens: 236, output_tokens: 72, reasoning_efficiency: 0.276, reasoning_intensity: 0.765, eval_time: 1.34, shots: 0, vram: "6.1 GB", isBest3: false, isBest5: false},
+      {model: "qwen3:1.7b", family: "Qwen3", f1_3: 95.2, acc_3: 94.4, f1_5: 75.7, acc_5: 76.8, reasoning_tokens: 217, output_tokens: 57, reasoning_efficiency: 0.347, reasoning_intensity: 0.790, eval_time: 1.56, shots: 50, vram: "6.8 GB", isBest3: false, isBest5: false},
+      {model: "qwen3:4b",   family: "Qwen3", f1_3: 95.4, acc_3: 94.7, f1_5: 84.3, acc_5: 83.7, reasoning_tokens: 284, output_tokens: 60, reasoning_efficiency: 0.296, reasoning_intensity: 0.825, eval_time: 3.93, shots: 20, vram: "11 GB", isBest3: false, isBest5: false},
+      {model: "qwen3:8b",   family: "Qwen3", f1_3: 97.1, acc_3: 97.1, f1_5: 84.8, acc_5: 84.9, reasoning_tokens: 249, output_tokens: 59, reasoning_efficiency: 0.340, reasoning_intensity: 0.807, eval_time: 8.35, shots: 30, vram: "13 GB", isBest3: true, isBest5: true},
+      {model: "qwen3:14b",  family: "Qwen3", f1_3: 96.3, acc_3: 95.8, f1_5: 84.6, acc_5: 83.7, reasoning_tokens: 245, output_tokens: 61, reasoning_efficiency: 0.344, reasoning_intensity: 0.799, eval_time: 10.20, shots: 30, vram: "19 GB", isBest3: false, isBest5: false},
+      {model: "qwen3:30b",  family: "Qwen3", f1_3: 96.9, acc_3: 97.1, f1_5: 84.3, acc_5: 84.8, reasoning_tokens: 1234, output_tokens: 20, reasoning_efficiency: 0.068, reasoning_intensity: 0.984, eval_time: 12.35, shots: 50, vram: "26 GB", isBest3: false, isBest5: false},
+      {model: "qwen3:32b",  family: "Qwen3", f1_3: 95.6, acc_3: 95.5, f1_5: 82.3, acc_5: 81.3, reasoning_tokens: 279, output_tokens: 60, reasoning_efficiency: 0.295, reasoning_intensity: 0.821, eval_time: 15.71, shots: 30, vram: "40 GB", isBest3: false, isBest5: false},
+
+      // GPT-OSS Family
+      {model: "gpt-oss:20b(low)",    family: "GPT-OSS", f1_3: 95.3, acc_3: 94.9, f1_5: 66.9, acc_5: 64.2, reasoning_tokens: 13,  output_tokens: 18, reasoning_efficiency: 5.041, reasoning_intensity: 0.417, eval_time: 0.64, shots: 40, vram: "23 GB", isBest3: false, isBest5: false},
+      {model: "gpt-oss:20b(medium)", family: "GPT-OSS", f1_3: 96.4, acc_3: 96.0, f1_5: 81.7, acc_5: 81.3, reasoning_tokens: 165, output_tokens: 28, reasoning_efficiency: 0.492, reasoning_intensity: 0.851, eval_time: 2.30, shots: 50, vram: "23 GB", isBest3: false, isBest5: false},
+      {model: "gpt-oss:20b(high)",   family: "GPT-OSS", f1_3: 95.6, acc_3: 94.7, f1_5: 84.6, acc_5: 83.8, reasoning_tokens: 744, output_tokens: 30, reasoning_efficiency: 0.114, reasoning_intensity: 0.961, eval_time: 8.60, shots: 50, vram: "23 GB", isBest3: false, isBest5: false},
+      {model: "gpt-oss:120b(low)",   family: "GPT-OSS", f1_3: 96.1, acc_3: 96.0, f1_5: 85.5, acc_5: 85.3, reasoning_tokens: 22,  output_tokens: 40, reasoning_efficiency: 3.789, reasoning_intensity: 0.361, eval_time: 1.58, shots: 50, vram: "81 GB", isBest3: false, isBest5: false},
+      {model: "gpt-oss:120b(medium)",family: "GPT-OSS", f1_3: 96.0, acc_3: 96.2, f1_5: 86.2, acc_5: 86.4, reasoning_tokens: 115, output_tokens: 42, reasoning_efficiency: 0.748, reasoning_intensity: 0.728, eval_time: 3.15, shots: 50, vram: "81 GB", isBest3: false, isBest5: true},
+      {model: "gpt-oss:120b(high)",  family: "GPT-OSS", f1_3: 96.6, acc_3: 96.6, f1_5: 83.4, acc_5: 82.8, reasoning_tokens: 679, output_tokens: 43, reasoning_efficiency: 0.123, reasoning_intensity: 0.940, eval_time: 11.84, shots: 20, vram: "81 GB", isBest3: true, isBest5: false}
+    ];
+
+    const familyColors = {
+      'DeepSeek': '#1f77b4',  // Blue
+      'Qwen3': '#ff7f0e',     // Orange  
+      'GPT-OSS': '#2ca02c'    // Green
+    };
+
+    // Chart styling for publication
+    Chart.defaults.font.family = 'Times New Roman';
+    Chart.defaults.font.size = 9;
+    Chart.defaults.color = '#000';
+
+    // Debug: Log model names to see the actual format
+    console.log("Model names:", modelData.map(d => d.model));
+    
+    // (a) Performance vs Reasoning Load
+    const ctx1 = document.getElementById('performanceChart').getContext('2d');
+    const chart1 = new Chart(ctx1, {
+      type: 'scatter',
+      data: {
+        datasets: Object.keys(familyColors).map(family => ({
+          label: family,
+          data: modelData.filter(d => d.family === family).map(d => {
+            let modelSize = d.model;
+            // Simple approach: just replace the text directly in the full model name
+            if (d.model.includes('(low)')) {
+              modelSize = d.model.replace('(low)', '(l)');
+            } else if (d.model.includes('(medium)')) {
+              modelSize = d.model.replace('(medium)', '(m)');
+            } else if (d.model.includes('(high)')) {
+              modelSize = d.model.replace('(high)', '(h)');
+            }
+            // Extract just the size part for display
+            if (modelSize.includes(':')) {
+              modelSize = modelSize.split(':')[1];
+            }
+            return { 
+              x: d.reasoning_tokens, 
+              y: d.f1_5,
+              modelSize: modelSize
+            };
+          }),
+          backgroundColor: familyColors[family],
+          borderColor: familyColors[family],
+          borderWidth: 1,
+          pointRadius: 4
+        }))
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: { display: true, text: 'Performance vs. Reasoning Load', font: { size: 10, weight: 'bold' } },
+          legend: { position: 'top', labels: { font: { size: 9 } } },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const dataPoint = context.raw;
+                return `${context.dataset.label} ${dataPoint.modelSize}: ${dataPoint.y.toFixed(1)}% F1`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { 
+            title: { display: true, text: 'Reasoning Tokens', font: { size: 9 } },
+            ticks: { font: { size: 8 } }
+          },
+          y: { 
+            title: { display: true, text: '5-Level F1 Score (%)', font: { size: 9 } },
+            ticks: { font: { size: 8 } }
+          }
+        }
+      },
+      plugins: [{
+        afterDatasetsDraw: function(chart) {
+          const ctx = chart.ctx;
+          chart.data.datasets.forEach((dataset, datasetIndex) => {
+            const meta = chart.getDatasetMeta(datasetIndex);
+            meta.data.forEach((point, index) => {
+              const dataPoint = dataset.data[index];
+              ctx.fillStyle = '#000';
+              ctx.font = '7px Times New Roman';
+              ctx.textAlign = 'center';
+              ctx.fillText(dataPoint.modelSize, point.x, point.y - 8);
+            });
+          });
+        }
+      }]
+    });
+
+    // (b) Reasoning Efficiency
+    const topEfficiencyModels = modelData
+      .sort((a, b) => b.reasoning_efficiency - a.reasoning_efficiency)
+      .slice(0, 6);
+
+    const ctx2 = document.getElementById('efficiencyChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: topEfficiencyModels.map(d => d.model),
+        datasets: [{
+          label: 'Reasoning Efficiency',
+          data: topEfficiencyModels.map(d => d.reasoning_efficiency),
+          backgroundColor: topEfficiencyModels.map(d => familyColors[d.family]),
+          borderColor: topEfficiencyModels.map(d => familyColors[d.family]),
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: { display: true, text: 'Reasoning Efficiency (Top 6)', font: { size: 10, weight: 'bold' } },
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            title: { display: true, text: 'Models', font: { size: 9 } },
+            ticks: { font: { size: 8 }, maxRotation: 45 }
+          },
+          y: { 
+            title: { display: true, text: 'F1₅ / Reasoning Tokens', font: { size: 9 } },
+            ticks: { font: { size: 8 } }
+          }
+        }
+      },
+      plugins: [{
+        afterDatasetsDraw: function(chart) {
+          const ctx = chart.ctx;
+          chart.data.datasets.forEach((dataset, i) => {
+            const meta = chart.getDatasetMeta(i);
+            meta.data.forEach((bar, index) => {
+              const data = dataset.data[index];
+              ctx.fillStyle = '#000';
+              ctx.font = '8px Times New Roman';
+              ctx.textAlign = 'center';
+              ctx.fillText(data.toFixed(2), bar.x, bar.y - 5);
+            });
+          });
+        }
+      }]
+    });
+
+    // (c) Reasoning Intensity by Family
+    const ctx3 = document.getElementById('intensityChart').getContext('2d');
+    const familyAvgIntensity = Object.keys(familyColors).map(family => {
+      const familyModels = modelData.filter(d => d.family === family);
+      return familyModels.reduce((s, d) => s + d.reasoning_intensity, 0) / familyModels.length;
+    });
+
+    new Chart(ctx3, {
+      type: 'doughnut',
+      data: {
+        labels: Object.keys(familyColors),
+        datasets: [{
+          label: 'Reasoning Intensity',
+          data: familyAvgIntensity,
+          backgroundColor: Object.values(familyColors),
+          borderColor: '#000',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: { display: true, text: 'Average Reasoning Intensity', font: { size: 10, weight: 'bold' } },
+          legend: { position: 'bottom', labels: { font: { size: 9 } } },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                return context.label + ': ' + context.parsed.toFixed(3);
+              }
+            }
+          }
+        }
+      },
+      plugins: [{
+        afterDatasetsDraw: function(chart) {
+          const ctx = chart.ctx;
+          const data = chart.data.datasets[0].data;
+          
+          chart.data.datasets.forEach((dataset, i) => {
+            const meta = chart.getDatasetMeta(i);
+            meta.data.forEach((arc, index) => {
+              const { x, y } = arc.tooltipPosition();
+              ctx.fillStyle = '#fff';
+              ctx.font = 'bold 9px Times New Roman';
+              ctx.textAlign = 'center';
+              ctx.fillText(data[index].toFixed(3), x, y);
+            });
+          });
+        }
+      }]
+    });
+
+    // (d) VRAM-Performance Trade-offs
+    const ctx4 = document.getElementById('tradeoffChart').getContext('2d');
+    const chart4 = new Chart(ctx4, {
+      type: 'bubble',
+      data: {
+        datasets: Object.keys(familyColors).map(family => ({
+          label: family,
+          data: modelData.filter(d => d.family === family).map(d => {
+            let modelSize = d.model;
+            // Simple approach: just replace the text directly in the full model name
+            if (d.model.includes('(low)')) {
+              modelSize = d.model.replace('(low)', '(l)');
+            } else if (d.model.includes('(medium)')) {
+              modelSize = d.model.replace('(medium)', '(m)');
+            } else if (d.model.includes('(high)')) {
+              modelSize = d.model.replace('(high)', '(h)');
+            }
+            // Extract just the size part for display
+            if (modelSize.includes(':')) {
+              modelSize = modelSize.split(':')[1];
+            }
+            return {
+              x: parseInt(d.vram.replace(' GB', '')),
+              y: d.f1_5,
+              r: Math.sqrt(d.eval_time) * 2,
+              modelSize: modelSize,
+              evalTime: d.eval_time
+            };
+          }),
+          backgroundColor: familyColors[family] + '80',
+          borderColor: familyColors[family],
+          borderWidth: 1
+        }))
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: { display: true, text: 'VRAM-Performance-Speed Trade-offs', font: { size: 10, weight: 'bold' } },
+          legend: { position: 'top', labels: { font: { size: 9 } } },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const dataPoint = context.raw;
+                return [
+                  `${context.dataset.label} ${dataPoint.modelSize}`,
+                  `VRAM: ${dataPoint.x}GB, F1: ${dataPoint.y.toFixed(1)}%`,
+                  `Eval Time: ${dataPoint.evalTime.toFixed(2)}s`
+                ];
+              }
+            }
+          }
+        },
+        scales: {
+          x: { 
+            title: { display: true, text: 'VRAM Requirement (GB)', font: { size: 9 } },
+            ticks: { font: { size: 8 } }
+          },
+          y: { 
+            title: { display: true, text: '5-Level F1 Score (%)', font: { size: 9 } },
+            ticks: { font: { size: 8 } }
+          }
+        }
+      },
+      plugins: [{
+        afterDatasetsDraw: function(chart) {
+          const ctx = chart.ctx;
+          chart.data.datasets.forEach((dataset, datasetIndex) => {
+            const meta = chart.getDatasetMeta(datasetIndex);
+            meta.data.forEach((point, index) => {
+              const dataPoint = dataset.data[index];
+              ctx.fillStyle = '#000';
+              ctx.font = '7px Times New Roman';
+              ctx.textAlign = 'center';
+              // Position label slightly above the bubble
+              ctx.fillText(dataPoint.modelSize, point.x, point.y - point.options.radius - 3);
+            });
+          });
+        }
+      }]
+    });
+
+    // Populate table
+    const tableBody = document.getElementById('metricsTableBody');
+    const families = ['DeepSeek', 'Qwen3', 'GPT-OSS'];
+
+    families.forEach(family => {
+      const familyModels = modelData.filter(d => d.family === family);
+
+      // Family header row
+      const headerRow = document.createElement('tr');
+      headerRow.className = 'family-header';
+      headerRow.innerHTML = `<td colspan="13"><strong>${family} Family</strong></td>`;
+      tableBody.appendChild(headerRow);
+
+      // Model rows
+      familyModels.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${row.model}</td>
+          <td>${row.family}</td>
+          <td ${row.isBest3 ? 'class="highlight-best"' : ''}>${row.f1_3.toFixed(1)}</td>
+          <td ${row.isBest3 ? 'class="highlight-best"' : ''}>${row.acc_3.toFixed(1)}</td>
+          <td ${row.isBest5 ? 'class="highlight-best"' : ''}>${row.f1_5.toFixed(1)}</td>
+          <td ${row.isBest5 ? 'class="highlight-best"' : ''}>${row.acc_5.toFixed(1)}</td>
+          <td>${row.reasoning_tokens}</td>
+          <td>${row.output_tokens}</td>
+          <td>${row.reasoning_efficiency.toFixed(3)}</td>
+          <td>${row.reasoning_intensity.toFixed(3)}</td>
+          <td>${row.vram}</td>
+          <td>${row.eval_time.toFixed(2)}</td>
+          <td>${row.shots}</td>
+        `;
+        tableBody.appendChild(tr);
+      });
+    });
+  </script>
+</body>
+</html>

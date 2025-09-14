@@ -1,0 +1,47 @@
+\begin{table*}[htbp]
+\caption{Cross-Architecture Reasoning Performance (5-Level Sentiment) for Open-weight Models on NVIDIA H100 GPU}
+\centering
+\begin{tabular}{lcccccccccc}
+\toprule
+\textbf{Model} & \textbf{F1 (\%)} & \textbf{Acc (\%)} & \textbf{RT} & \textbf{OT} & \textbf{RE} & \textbf{RI} & \textbf{VRAM} & \textbf{Time (s)} & \textbf{Shots} \\
+\midrule
+\multicolumn{10}{c}{\textbf{DeepSeek-R1 Family}} \\
+\midrule
+deepseek-r1:8b & 71.0 & 68.8 & 338 & 49 & 0.210 & 0.873 & 13 GB & 3.71 & 40 \\
+deepseek-r1:14b & 77.4 & 75.5 & 248 & 54 & 0.312 & 0.819 & 18 GB & 4.88 & 30 \\
+deepseek-r1:32b & \textbf{81.7} & \textbf{79.9} & 241 & 34 & 0.339 & 0.873 & 31 GB & 7.05 & 50 \\
+deepseek-r1:70b & 74.2 & 71.3 & 237 & 40 & 0.312 & 0.855 & 58 GB & 12.08 & 30 \\
+\midrule
+\multicolumn{10}{c}{\textbf{Qwen3 Family}} \\
+\midrule
+qwen3:0.6b & 65.2 & 64.8 & 236 & 72 & 0.276 & 0.765 & 6.1 GB & 1.34 & 0 \\
+qwen3:1.7b & 75.7 & 76.8 & 217 & 57 & 0.347 & 0.790 & 6.8 GB & 1.56 & 50 \\
+qwen3:4b & 84.3 & 83.7 & 284 & 60 & 0.296 & 0.825 & 11 GB & 3.93 & 20 \\
+qwen3:8b & \textbf{84.8} & \textbf{84.9} & 249 & 59 & 0.340 & 0.807 & 13 GB & 8.35 & 30 \\
+qwen3:14b & 84.6 & 83.7 & 245 & 61 & 0.344 & 0.799 & 19 GB & 10.20 & 30 \\
+qwen3:30b & 84.3 & 84.8 & 1234 & 20 & 0.068 & 0.984 & 26 GB & 12.35 & 50 \\
+qwen3:32b & 82.3 & 81.3 & 279 & 60 & 0.295 & 0.821 & 40 GB & 15.71 & 30 \\
+\midrule
+\multicolumn{10}{c}{\textbf{GPT-OSS Family}} \\
+\midrule
+gpt-oss:20b(low) & 66.9 & 64.2 & 13 & 18 & 5.041 & 0.417 & 23 GB & 0.64 & 40 \\
+gpt-oss:20b(medium) & 81.7 & 81.3 & 165 & 28 & 0.492 & 0.851 & 23 GB & 2.30 & 50 \\
+gpt-oss:20b(high) & 84.6 & 83.8 & 744 & 30 & 0.114 & 0.961 & 23 GB & 8.60 & 50 \\
+gpt-oss:120b(low) & 85.5 & 85.3 & 22 & 40 & 3.789 & 0.361 & 81 GB & 1.58 & 50 \\
+gpt-oss:120b(medium) & \textbf{86.2} & \textbf{86.4} & 115 & 42 & 0.748 & 0.728 & 81 GB & 3.15 & 50 \\
+gpt-oss:120b(high) & 83.4 & 82.8 & 679 & 43 & 0.123 & 0.940 & 81 GB & 11.84 & 20 \\
+\bottomrule
+\end{tabular}
+\label{tab:cross_architecture_results}
+
+\textbf{Hardware:} NVIDIA H100 GPU (96\,GB VRAM).
+\textbf{Evaluation:} Amazon Reviews fine-grained sentiment classification with five labels 
+(\textit{Strongly Positive}, \textit{Positive}, \textit{Neutral}, \textit{Negative}, \textit{Strongly Negative}). 
+\textbf{Bolded values} indicate the best F1 and accuracy within each model family. 
+\textbf{RT}: Mean reasoning tokens; 
+\textbf{OT}: Mean output tokens; 
+\textbf{RE}: $\text{F1}/ \text{RT}$ (percentage points per reasoning token); 
+\textbf{RI}: $\text{RT} / (\text{OT} + \text{RT})$; 
+\textbf{VRAM}: Peak memory usage during inference; 
+\textbf{Shots}: Optimal few-shot configuration.
+\end{table*}

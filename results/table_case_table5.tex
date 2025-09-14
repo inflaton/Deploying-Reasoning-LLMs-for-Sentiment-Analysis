@@ -1,0 +1,260 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}p{\dimexpr\textwidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Review Text \& Ground Truth}\\[2pt]
+\textit{Text:} Great storage size. Being the first adopter when it came out. [details omitted for brevity]\\
+\textit{Sentiment:} Strongly Positive\\[6pt]
+\midrule
+\textbf{deepseek-r1:32b Analysis}\\
+\textit{Sentiment:} Neutral\\
+\textit{Explanation:} \\
+\textit{Reasoning:} Alright, let me break down how I arrived at this sentiment analysis.  First, I read through the
+user's input carefully. The text is about a storage card purchase. Let me identify the key
+points mentioned.  The user mentions "Great storage size," which immediately suggests
+satisfaction with the capacity, a positive point. Then they talk about being the first adopter
+when it came out and mention the sale price of \$119 as excellent. This indicates initial
+excitement or satisfaction with the deal, another positive aspect.  However, the next part
+says, "Got duped. It's been the same price since it was first introduced." Here, the user feels
+deceived because they thought it was a sale but realized it wasn't. The word "duped" clearly
+shows disappointment and frustration, which is negative.  They also state that the card is
+"Great for the action cam," reinforcing satisfaction with its functionality, positive again.
+But then comes another negative point: "Battery ran out before it ran out of memory." This
+suggests a problem where the battery life wasn't sufficient, leading to inconvenience despite
+having enough storage.  So, summarizing the points: 1. Positive: Great storage size. 2.
+Positive: Thought sale price was excellent. 3. Negative: Felt duped as the price hasn't
+changed. 4. Positive: Works well for action cam. 5. Negative: Battery life issue leading to
+inconvenience.  Now, assessing the sentiment based on these points. There are both positive and
+negative aspects mentioned. The positives include storage size and functionality, while
+negatives involve feeling deceived about pricing and a technical issue with battery life.
+Considering the scale—Strongly Positive, Positive, Neutral, Negative, Strongly Negative—the
+presence of both positive and negative elements without an overwhelming leaning towards either
+suggests that the overall sentiment is Neutral. While there are points in favor and against,
+they balance each other out.\\
+\addlinespace[4pt]
+\midrule
+\textbf{qwen3:8b Analysis}\\
+\textit{Sentiment:} Negative\\
+\textit{Explanation:} The user expresses dissatisfaction with the product despite initial positive remarks about
+storage size and price. They feel deceived by the 'sale price' being the same as the original
+price, and mention a significant drawback with battery life outpacing memory capacity,
+indicating overall disappointment.\\
+\textit{Reasoning:} Okay, let me analyze this input. The user mentions "Great storage size" and "sale price \$119
+is excellent," which sounds positive. But then they say "Got duped. It's been the same price
+since it was first introduced," which indicates they felt misled. They also mention "Battery
+ran out before it ran out of memory," which is a negative point about performance. The overall
+sentiment seems mixed. The positives are about storage and price, but the negatives are about
+being duped and battery issues. Since the user is expressing dissatisfaction about the price
+being a trap and the battery life, the sentiment leans more towards negative. However, there's
+some positive elements. But the main points of deception and performance issue might tip it to
+Negative. But I need to check if the negatives outweigh the positives. The explanation should
+mention both the positive aspects and the negative experiences, but the sentiment rating would
+be Negative.\\
+\addlinespace[4pt]
+\midrule
+\textbf{gpt-oss:120b(low) Analysis}\\
+\textit{Sentiment:} Negative\\
+\textit{Explanation:} The reviewer starts positively about storage size and price but ends feeling duped by the price
+and implies disappointment, outweighing the initial praise.\\
+\textit{Reasoning:} We need sentiment. The text mixes praise and complaint about price duped. Overall negative?
+Probably Negative.\\
+\addlinespace[4pt]
+\midrule
+\textbf{gpt-oss:120b(medium) Analysis}\\
+\textit{Sentiment:} Negative\\
+\textit{Explanation:} The reviewer begins with some positive remarks about storage size, price, and suitability for
+an action cam, but quickly expresses feeling duped about the price and implies disappointment,
+resulting in an overall negative tone.\\
+\textit{Reasoning:} We need to determine sentiment. Text: "Great storage size. Being the first adopter when it came
+out. Thought the sale price \$119 is excellent. Got duped. It's been the same price since it
+was first introduced. Great for the action cam. Battery ran out before it ran out...  Mixed.
+Starts positive: Great storage size, sale price excellent, great for action cam. Then "Got
+duped. It's been the same price since it was first introduced." That suggests feeling of being
+misled (negative). Overall? Likely Negative or Mixed leaning Negative because of feeling duped.
+The overall sentiment might be Negative. Could be "Negative". Provide JSON with explanation.\\
+\addlinespace[4pt]
+\midrule
+\textbf{gpt-oss:20b(high) Analysis}\\
+\textit{Sentiment:} Neutral\\
+\textit{Explanation:} The card works well and is praised for its capacity and performance, but the user feels cheated
+by the price, resulting in a mixed sentiment.\\
+\textit{Reasoning:} We need to respond with a JSON object: sentiment, explanation. The instruction: "Always respond
+with a JSON object containing the sentiment and the explanation."  The input: "Great storage
+size. Being the first adopter when it came out. Thought the sale price \$119 is excellent. Got
+duped. It's been the same price since it was first introduced. Great for the action cam.
+Battery ran out before it ran out of memory."  We need to analyze sentiment: The user says:
+"Great storage size. Being the first adopter when it came out. Thought the sale price \$119 is
+excellent. Got duped. It's been the same price since it was first introduced. Great for the
+action cam. Battery ran out before it ran out of memory." The overall sentiment: There's a
+positive note about storage size and action cam; but the user is complaining about the price
+being the same and feeling duped. That might be negative about price but positive about
+product. It's a mix. Need to pick a sentiment rating: "Positive" or "Neutral"? Let's think: The
+user expresses frustration about price, but overall the product seems to be good (great storage
+size, great for action cam). The "Got duped" indicates negative sentiment about purchase. Let's
+examine typical patterns from earlier examples. Many negative sentiments come from complaining
+about product failures, but here the product works fine, just price. So it's maybe "Positive"
+or "Neutral"? Let's look at earlier example:  Input: "Great price and great quality. It fit
+perfectly in my device. I highly recommend this brand. The adapter was a nice bonus." =>
+Output: \{"sentiment":"Strongly Positive","explanation":""\}  Input: "Great storage size. Being
+the first adopter when it came out. Thought the sale price \$119 is excellent. Got duped. It's
+been the same price since it was first introduced. Great for the action cam. Battery ran out
+before it ran out of memory." The user says price was \$119, thought it was excellent, but got
+duped because price hasn't changed since introduction. So they feel cheated. But also product
+is great for action cam. So overall maybe "Neutral" or "Negative"? The negative sentiment about
+price might dominate? In the examples, we see "Negative" when there's product failure or price
+complaints? Let's review some examples.  Example: "This might be my 3rd 32 GB disk that I buy
+from scanDisk. They work for few months and then NOTHING... My tablet wont detect them
+anymore... quite disappointing." => sentiment: Negative.  Example: "Tried this with its adapter
+on DSLR Camera and got some errors at times while trying to save data to card. It is ok for
+other uses like computer external data." => Negative.  But for price complaints: Do we have any
+example with price? "I purchased this for my Dell Venue Pro 8 64 GB so that it would boost the
+Memory to 128 GB. It is super easy to use, great shipping and I got it very quickly." That's
+positive. No price complaint.  Another: "I bought this for my go pro hero 3 black edition... So
+far I've had no issues with it." Positive. No price.  Another: "Great price and great quality."
+positive. So price alone is not negative.  But "Got duped" indicates negative. The user says
+"Thought the sale price \$119 is excellent. Got duped. It's been the same price since it was
+first introduced." That indicates a feeling of being cheated. But the product works.  We need
+to pick the sentiment rating. Likely "Neutral" or "Positive"? The user might be more
+disappointed about price. The product is good. But it's not strongly negative. There's a
+feeling of disappointment but not a big complaint about the card's performance. So maybe
+"Neutral" or "Positive". But the user explicitly says "Got duped." That's a negative
+expression. However the rest of the text is positive about the product. It's a balanced mix.
+The best label may be "Neutral" because they are not strongly positive or negative about the
+product, but some dissatisfaction with price. However in previous examples, neutral often
+indicates no strong sentiment or balanced. Let's check examples for neutral.  Examples labeled
+"Neutral":  - Input: "Upon inserting my HC 16GB card from a Motorola Doid X into the Galaxy S3
+my music would play very chopped and sometimes the files would not work at all. This card not
+only cleared that problem up but allows me to put my whole music collection on the phone! No
+complaints so far, does its job." => Output: Neutral. The user says "No complaints so far". So
+basically neutral.  - Input: "Received it as promised. Inserted it into tables and was
+acknowledged that it is there. Guess it will work as expected also." => Neutral.  - Input: "I
+bought this to increase the storage in my smartphone. The Samsung Note came with 16GB, with
+about 12GB usable. Installed this to store movies for long trips. Holds about 10 full length
+compressed mp4 movies." => Neutral.  - Input: "I have not utilized the card as much as I had
+hoped I would, so I cannot comment too much on the speed, but my tablet (Asus Transformer
+Infinity) certainly has plenty of space on it now." => Neutral.  - Input: "Will review, when I
+install and use. Product arrived on time. Appears quality and what I need. Will review soon."
+=> Neutral.  - Input: "First of all Amazon has shipped the mobile version of this card. It is
+different that what was listed on the page. There goes a star for incorrect shipping. And the
+item has stopped working after a week in my Surface tablet." => Output: Strongly Negative. So
+not neutral.  - Input: "I picked this up to slam into my s3 phone \& it works greatif you are
+thinking about it for that just order it. If you have an s3, 64 gig is the largest card it will
+support" => Strongly Positive.  So neutral: Usually no strong complaint or praise. They
+basically say "works fine" or "no complaints". But the user says "Got duped" which is negative.
+So the sentiment may lean negative. But is the negative about the price only? There's no
+negative about performance. Let's look at other negative examples that talk about price: None
+given.  We can try to analyze typical sentiment classification: "Got duped" might be negative.
+Combined with "Great storage size." That is positive. So perhaps the overall sentiment is
+"Neutral" because the positive aspects are balanced by the negative about price. But I think
+the negative might outweigh the positive? But they also say "Great for the action cam. Battery
+ran out before it ran out of memory." So product works well. So the negative is just about
+being duped price. So maybe "Neutral" is correct. But is "Neutral" used when there's a mix? In
+example: "The card was good. Haven't had a problem with it yet. Good price. Fit the product I
+bought it for." => Output: Neutral. That has good price. But no mention of being duped. They
+say "Good price." So not negative. But here user says "Got duped" and "Same price since it was
+introduced." So it's like complaining about price being high. But they still think it's great
+for action cam. So maybe "Neutral." Because the negative sentiment about price might not be
+strong enough to override the overall positive. But we need to see if negative sentiment is
+strong enough.  Let's see other "Negative" examples that have some positive aspects? For
+instance:  Input: "Tried this with its adapter on DSLR Camera and got some errors at times
+while trying to save data to card. It is ok for other uses like computer external data." =>
+Negative. This one has some positive mention ("It is ok for other uses like computer external
+data.") but still negative due to errors. So negative is possible even if some positive is
+present.  Input: "And it got stuck in the adapter they sent with it, had to break that open. It
+fit in another adapter though" => Negative. Some positive? It fit in another adapter. But still
+negative because of stuck.  Input: "Works just fine. Came with an adapter for a standard size
+card slot. Installed in a Samsung Mini Tab 2." => Positive. So positive when product works.
+Input: "This is one of those basic items that usually just work. In my case, I received one
+that just did not work. A couple of weeks ago, my phone reported an error..." => Strongly
+Negative. So negative when product fails.  So negative is about product failure or
+unsatisfactory experience. But this case is not product failure, just price. So maybe it's not
+negative but maybe "Neutral" because they express satisfaction with product, but frustration
+with price. In examples, they don't have a separate category for "mixed". They use positive,
+negative, neutral. So we need to decide if this is neutral.  We also need to produce an
+explanation. The examples always provide explanation: empty string or explanation is blank. In
+all examples, explanation is "" empty string. We need to follow that pattern? The instructions:
+"Always respond with a JSON object containing the sentiment and the explanation." In examples,
+the explanation is always empty string. But sometimes explanation is not empty. We need to
+produce an explanation of the sentiment. In many examples, the explanation is empty. But we
+should produce an explanation explaining the sentiment. We can do a brief explanation. There's
+no rule that explanation must be empty. But many examples are empty. However maybe we should
+follow pattern: "explanation":"". But it says "brief explanation." So we can provide a brief
+explanation, e.g., "Mixed positive product performance but dissatisfaction with price." But we
+need to decide what to output. Let's look at examples: The first example has output
+\{"sentiment":"Strongly Positive","explanation":""\}. The explanation is empty. So they might
+accept empty explanation. But maybe we should provide explanation. There's no requirement that
+explanation be empty; only that it is included. But some examples have empty explanation.
+Others maybe not.  Wait: Let's search for any example where explanation is non-empty. None
+provided. All examples have explanation: "". So maybe they always leave explanation empty.
+However the instruction says "brief explanation." Might be they didn't fill in explanation. But
+we can fill explanation. It's fine.  Better to produce explanation. But maybe the platform
+expects the same format. But it's fine. We'll produce a short explanation.  Sentiment rating:
+"Neutral" maybe. But let's double-check.  The user: "Great storage size. Being the first
+adopter when it came out. Thought the sale price \$119 is excellent. Got duped. It's been the
+same price since it was first introduced. Great for the action cam. Battery ran out before it
+ran out of memory."  They think the price was excellent initially, but then they realize it's
+always been \$119. So they feel duped. But the product is good. So the sentiment might be
+"Neutral" because there's a negative sentiment about price, but positive about product. So
+neutral.  But maybe the platform might interpret that as "Negative" because they got duped,
+complaining about price. But let's analyze pattern of negativity: For negative, the content is
+strongly negative or complaining about performance. Example: "I am having some trouble with it
+in my cell phone ... not consistent." That's negative. "This card failed after 2 weeks of use."
+Negative. "Got duped" maybe negative. But not as strong as performance failures.  But "Got
+duped" is a strong negative phrase. But the overall statement may still be considered neutral
+because they highlight positive aspects. We need to decide.  We can consider that they might
+have a neutral sentiment because they mention both positive and negative aspects. The "Got
+duped" might indicate negative about price. But the overall statement might still be positive
+about the card's performance. But the negative about price might cause a slight negative. So
+maybe the sentiment is "Neutral" or "Positive." But let's check the threshold: "Strongly
+Positive" is used when there is strong positive, no negative aspects. "Positive" is used when
+positive with some mild issues? For instance: "I use this with my Samsung Galaxy Tab 3 10.1,
+and it has worked seamlessly. I use it to store movies to watch while travelling, and haven't
+had an issue yet. The transfer speed is great and Playing movies from the card has not been a
+problem." Output: Positive. That is positive. No negative aspects. So maybe "Positive" is used
+when there's a positive experience and no negative issues. "Neutral" when there's no strong
+sentiment or product hasn't failed, but they also haven't had complaints. For example, "No
+complaints so far" -> neutral.  In this case, they have a complaint about price. So it's not
+neutral; it's negative about price. But maybe the negative aspect is about price, not
+performance. But they still think product is good. So it's a mixed. I think "Neutral" might
+still be correct. But maybe "Negative" if we consider price complaint as negative. But maybe
+the overall is neutral.  We need to decide. Let's see if there is any example with a complaint
+about price but product works well. None. There's "Great price and great quality" - positive.
+There's "Great price and great quality." That's positive. But price being high was not
+negative. But there is no example of a negative about price.  So how do we map negative about
+price? It may be a mild negative. But the overall content might still be "Neutral". Because
+it's not strongly negative about the product. They say "Got duped" though. That is negative.
+But maybe "Got duped" expresses negative sentiment. But it's not about product but about price.
+So the sentiment could still be "Negative" because they feel cheated. But in sentiment
+classification, if there's a negative phrase like "Got duped" and overall rating might lean
+negative. But we need to decide.  Let's examine the definitions: "Strongly Positive" "Positive"
+"Neutral" "Negative" "Strongly Negative". We need to choose one. Let's define guidelines: If
+there is a strong positive mention and no negative mention => Positive or Strongly Positive. If
+there is a strong negative mention and no positive mention => Negative or Strongly Negative. If
+there is both positive and negative but negative dominates => Negative. If both but positive
+dominates => Positive. If balanced => Neutral.  Now, in this text: "Great storage size." -
+positive. "Being the first adopter when it came out." - maybe positive. "Thought the sale price
+\$119 is excellent." - positive about price. "Got duped." - negative. "It's been the same price
+since it was first introduced." - negative about price? Actually it's a negative statement.
+"Great for the action cam." - positive. "Battery ran out before it ran out of memory." -
+positive.  So positive aspects: Great storage size, first adopter, price was excellent (but
+maybe they regret it), great for action cam, battery ran out before memory. Negative: Got
+duped, price hasn't changed. So negative aspects are only about price. So positive aspects are
+about performance. So it's balanced. So maybe "Neutral."  Thus I'd choose "Neutral". And
+explanation: "Mixed feelings: product performs well but disappointed by price."  We need to
+output JSON: \{"sentiment":"Neutral","explanation":"Mixed feelings about price vs
+performance."\}  But in examples, explanation is always empty. But we can fill explanation.
+Let's check instruction: "Always respond with a JSON object containing the sentiment and the
+explanation." So we can provide explanation. The explanation may be a brief one.  Thus final
+answer: JSON with sentiment "Neutral" and explanation. We'll output.  Wait: The instruction
+"Always respond with a JSON object containing the sentiment and the explanation." So we must
+include explanation. We can fill in a short explanation.  Let's produce:
+\{"sentiment":"Neutral","explanation":"The card performs well but the user feels cheated by the
+price."\}  That is a brief explanation.  Yes. That will be final.\\\\
+\bottomrule
+\end{tabular}
+\caption{Amazon Reviews \emph{standard test set} example (Strongly Positive). Top: review excerpt and ground truth. Below: predictions, explanations, and reasoning traces from four model configurations (see text).}
+\label{tab:table-5}
+\end{table*}

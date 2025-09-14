@@ -1,0 +1,145 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}p{\dimexpr\textwidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Review Text \& Ground Truth}\\[2pt]
+\textit{Text:} I had wanted to get the most I can out of my hero3, At the time I got my hero3 this was the
+recommended card [details omitted for brevity]\\
+\textit{Sentiment:} Strongly Negative\\[6pt]
+\midrule
+\textbf{deepseek-r1:32b Analysis}\\
+\textit{Sentiment:} Negative\\
+\textit{Explanation:} \\
+\textit{Reasoning:} Okay, so I need to analyze this text for sentiment. Let me start by reading through the input
+carefully.  The user mentions they wanted to get the most out of their Hero3 camera and
+initially chose this card because it was recommended at the time. However, there were many
+problems reported with it. They also note that GoPro has since endorsed other cards and updated
+firmware to prevent issues. The main problem seems to be specifically with the 64GB version, as
+smaller capacities (32GB and below) are okay.  Looking for sentiment indicators: The user
+expresses dissatisfaction because of the problems they encountered with the card, especially
+the 64GB model. They also mention that GoPro has moved on from this product, which implies a
+lack of confidence in it now. The fact that the user had to point out issues and changes by
+GoPro shows some frustration or disappointment.  So, the sentiment here is negative because the
+user experienced problems with the card despite initial recommendations, and there have been
+subsequent issues leading them to be dissatisfied.\\
+\addlinespace[4pt]
+\midrule
+\textbf{qwen3:8b Analysis}\\
+\textit{Sentiment:} Negative\\
+\textit{Explanation:} The user highlights significant issues with the 64GB version of the card, mentioning widespread
+problems reported by others and GoPro's firmware changes to address the issue. While
+acknowledging that lower-capacity versions work, the focus on reliability concerns and negative
+experiences with the 64GB variant leans toward dissatisfaction.\\
+\textit{Reasoning:} Okay, let's tackle this input. The user is talking about a SanDisk card they bought for their
+GoPro Hero3. They mention that initially, this card was recommended, but there were many issues
+with people having problems. Then GoPro endorsed other cards and changed firmware to prevent
+issues, specifically noting that the problem is only with the 64GB version, while 32GB and
+lower are okay.  First, I need to determine the sentiment. The user is pointing out problems
+with the 64GB version, which suggests dissatisfaction. They also mention that GoPro changed
+firmware to address the issue, which might indicate that the card isn't up to par. However,
+they acknowledge that lower versions are okay, which is a positive note.   But the overall tone
+seems negative because the user is highlighting the issues they faced. They mention "many
+problems with people having issues" and that the 64GB version is problematic. Even though
+there's a mention of other versions working, the main focus is on the negatives.   The
+sentiment rating should be Negative. The explanation should note the issues with the 64GB
+version and the firmware changes by GoPro, indicating dissatisfaction with the product's
+reliability.\\
+\addlinespace[4pt]
+\midrule
+\textbf{gpt-oss:120b(low) Analysis}\\
+\textit{Sentiment:} Negative\\
+\textit{Explanation:} The reviewer highlights recurring problems with the 64GB version, notes that GoPro has moved to
+other cards due to these issues, and indicates dissatisfaction with the product's reliability.\\
+\textit{Reasoning:} Need sentiment: negative about product issues. Likely Negative.\\
+\addlinespace[4pt]
+\midrule
+\textbf{gpt-oss:120b(medium) Analysis}\\
+\textit{Sentiment:} Negative\\
+\textit{Explanation:} The reviewer highlights widespread issues and complaints with the 64 GB version, noting that it
+caused problems and was replaced by other recommended cards, indicating overall
+dissatisfaction.\\
+\textit{Reasoning:} The task: produce JSON with sentiment and explanation. Determine sentiment from text. The user
+says they wanted to get most out of hero3, this was recommended card, but many problems, GoPro
+endorsed other card, changed firmware, problem only with 64GB version, 32GB ok. The tone is
+complaining about issues, negative about this specific card version. So sentiment likely
+Negative or Strongly Negative? They are describing widespread problems, but not personal
+experience? They mention problems with people. It's a negative assessment of the product. Could
+be Strongly Negative? The text is mostly negative, describing known issues, but not extremely
+emotional. In examples, "Strongly Negative" used for severe failures. "Negative" used for
+complaints. I'd choose "Negative". Explanation: user reports multiple problems with 64GB
+version and indicates overall dissatisfaction. Provide JSON.\\
+\addlinespace[4pt]
+\midrule
+\textbf{gpt-oss:20b(high) Analysis}\\
+\textit{Sentiment:} Negative\\
+\textit{Explanation:} \\
+\textit{Reasoning:} We need to produce a JSON object with "sentiment" and "explanation". Based on the guidelines:
+5-point scale: Strongly Positive, Positive, Neutral, Negative, or Strongly Negative.
+Explanation is brief but may be empty. In examples, sometimes explanation is empty string if no
+explanation needed. But we can add explanation if we want. The output must be a JSON object
+containing the sentiment and the explanation. They had example where explanation is empty
+string: \{"sentiment":"Strongly Positive","explanation":""\}. So we can follow that.  Now we
+need to analyze the input. Let's read:  Input: I had wanted to get the most I can out of my
+hero3, At the time I got my hero3 this was the recommended card, but there were many problems
+with people having issues with it. Since then Gopro has endorsed other card and from what I
+understand changed the firmware to prevent problems.... The problems is only with the 64gb
+version, from what I read the 32gb and lower versions are ok...  We need to interpret
+sentiment. The user says "I had wanted to get the most I can out of my hero3" meaning they want
+high performance. They mention the recommended card had many problems. They say that GoPro has
+endorsed other card and changed firmware to prevent problems. They mention the problems are
+only with the 64GB version; 32GB and lower are ok.  So sentiment: negative? They talk about
+problems with the card, issues, but also mention GoPro changed firmware to prevent problems.
+It's somewhat negative: they mention problems, but also solution. The overall sentiment might
+be negative due to issues but also some resolution.  But how do we classify? Let's look at
+examples: Many negative examples: "I am having some trouble with it in my cell phone" ->
+"Strongly Negative". "The card failed after 2 weeks of use" -> "Strongly Negative". "Problems
+with 64gb version" maybe similar. But there's also mention that GoPro changed firmware to
+prevent problems. That might mitigate but not fully.  Check other examples: There was example:
+"Fast and safe very good quality and has an excellent performaceA bit expensive comparing to
+other models in the store" -> "Positive". Another: "The card was good. Haven't had a problem
+with it yet." -> "Neutral".  The current input: There's mention of problems with recommended
+card, but issues only with 64GB version. There's no explicit complaint about performance or
+failure, but it mentions problems. There's no mention of personal usage or result. It might be
+more like a neutral statement about the product, with some negative remarks. But what would be
+the sentiment of a review that mentions problems? The user seems to be complaining. But it's
+not clear if they used the card. They just mention they had wanted to get most out of hero3,
+the recommended card had problems, GoPro changed firmware to prevent problems. They mention
+only 64GB version had problems. The user is not describing their own experience but a general
+statement. It's somewhat negative because they highlight issues.  I think best to classify as
+Negative (not strongly negative, because they mention that the problems are limited to 64GB,
+but they also mention that 32GB and lower are ok, and that GoPro changed firmware). There's a
+nuance: if they are providing advice or warning, maybe it's negative. But it's also partially
+positive because it says the issues are resolved.  But guidelines: "Strongly Negative" is used
+when the sentiment is negative and strongly negative. "Negative" is less intense. The example
+"First of all Amazon has shipped the mobile version of this card. It is different that what was
+listed on the page. There goes a star for incorrect shipping. And the item has stopped working
+after a week in my Surface tablet." -> "Strongly Negative". This is a strong negative because
+it's a failure. Our input: it's a mild negative: complaining about issues but not strongly. So
+I'd classify "Negative".  Thus sentiment: "Negative". Explanation: maybe "The user points out
+problems with the recommended card and limited issues with 64GB version". But examples
+sometimes leave explanation empty. But it's safe to give a brief explanation: "User complains
+about issues with the card, though some issues are resolved". Let's see: The examples always
+had empty explanation except some with "explanation":""? Actually all examples had empty
+explanation. Yes, all the example outputs had empty explanation. They didn't include any
+explanation text. So we should keep explanation empty. Or we can provide a brief explanation.
+But to be consistent, we can leave it empty.  Thus output:
+\{"sentiment":"Negative","explanation":""\}  But we need to consider if "Negative" is correct.
+Let's examine the guidelines again: "The sentiment rating should be based on a 5-point scale:
+Strongly Positive, Positive, Neutral, Negative, or Strongly Negative." The example: The input:
+"I had wanted to get the most I can out of my hero3, At the time I got my hero3 this was the
+recommended card, but there were many problems with people having issues with it. Since then
+Gopro has endorsed other card and from what I understand changed the firmware to prevent
+problems.... The problems is only with the 64gb version, from what I read the 32gb and lower
+versions are ok..." That's a statement describing a product. It says "there were many
+problems", "Gopro changed firmware", "problem is only with 64GB". So the overall sentiment is
+negative regarding the product, but there's a note that some issues have been mitigated. It's
+not extremely negative like "the product is worthless". So "Negative" is appropriate.  Thus
+final JSON: \{"sentiment":"Negative","explanation":""\}  I'll output that.\\\\
+\bottomrule
+\end{tabular}
+\caption{Amazon Reviews \emph{standard test set} example (Strongly Negative). Top: review excerpt and ground truth. Below: predictions, explanations, and reasoning traces from four model configurations (see text).}
+\label{tab:table-6}
+\end{table*}
